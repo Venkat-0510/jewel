@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - JEWEL Admin</title>
+    <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>JEWEL Admin</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="./dashboard.html">Dashboard</a></li>
+                <li><a href="./products.html">Products</a></li>
+                <li><a href="./bookings.html">Bookings</a></li>
+                <li><a href="./customers.html">Customers</a></li>
+                <li><a href="./branches.html">Branches</a></li>
+                <li><a href="./rates.html">Rates</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Edit Product</h1>
+                <div class="header-actions">
+                    <button id="backBtn" class="btn btn-outline">Back to Products</button>
+                    <button id="logoutBtn" class="btn btn-outline">Logout</button>
+                </div>
+            </header>
+
+            <div class="content">
+                <form id="productEditForm" class="product-edit-form">
+                    <div class="form-section">
+                        <h3>Basic Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productName">Product Name *</label>
+                                <input type="text" id="productName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productSku">SKU</label>
+                                <input type="text" id="productSku" name="sku">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productCategory">Category *</label>
+                                <select id="productCategory" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Rings">Rings</option>
+                                    <option value="Necklaces">Necklaces</option>
+                                    <option value="Earrings">Earrings</option>
+                                    <option value="Bangles">Bangles</option>
+                                    <option value="Bracelets">Bracelets</option>
+                                    <option value="Sets">Sets</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="productMetalType">Metal Type *</label>
+                                <select id="productMetalType" name="metalType" required>
+                                    <option value="">Select Metal</option>
+                                    <option value="Gold">Gold</option>
+                                    <option value="Silver">Silver</option>
+                                    <option value="Platinum">Platinum</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Pricing & Specifications</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productPrice">Price (₹)</label>
+                                <input type="number" id="productPrice" name="price" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="productStoneType">Stone Type</label>
+                                <select id="productStoneType" name="stoneType">
+                                    <option value="None">None</option>
+                                    <option value="Diamond">Diamond</option>
+                                    <option value="Emerald">Emerald</option>
+                                    <option value="Ruby">Ruby</option>
+                                    <option value="Sapphire">Sapphire</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productPurity">Purity</label>
+                                <input type="text" id="productPurity" name="purity" placeholder="e.g., 18K, 22K">
+                            </div>
+                            <div class="form-group">
+                                <label for="productWeight">Weight (g)</label>
+                                <input type="number" id="productWeight" name="weight" min="0" step="0.1">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productSize">Size</label>
+                                <input type="text" id="productSize" name="size" placeholder="e.g., 6, 7, 8">
+                            </div>
+                            <div class="form-group">
+                                <label for="productMakingCharges">Making Charges (₹)</label>
+                                <input type="number" id="productMakingCharges" name="makingCharges" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Collections & Tags</h3>
+                        <div class="form-group">
+                            <label>Collections</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="collections" value="Wedding"> Wedding</label>
+                                <label><input type="checkbox" name="collections" value="Daily Wear"> Daily Wear</label>
+                                <label><input type="checkbox" name="collections" value="Diamond Specials"> Diamond Specials</label>
+                                <label><input type="checkbox" name="collections" value="Festive Offers"> Festive Offers</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productTags">Tags (comma-separated)</label>
+                            <input type="text" id="productTags" name="tags" placeholder="e.g., elegant, traditional, modern">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Description</h3>
+                        <div class="form-group">
+                            <label for="productDescription">Product Description</label>
+                            <textarea id="productDescription" name="description" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Product Images</h3>
+                        <div class="image-upload-area">
+                            <input type="file" id="imageUpload" multiple accept="image/*" style="display: none;">
+                            <button type="button" id="uploadImagesBtn" class="btn btn-secondary">Upload New Images</button>
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="deleteProductBtn" class="btn btn-danger">Delete Product</button>
+                        <button type="submit" class="btn btn-primary">Update Product</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="./js/auth.js"></script>
+    <script src="./js/product-edit.js"></script>
+</body>
+</html>

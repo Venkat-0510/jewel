@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branches - JEWEL Admin</title>
+    <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>JEWEL Admin</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="./dashboard.html">Dashboard</a></li>
+                <li><a href="./products.html">Products</a></li>
+                <li><a href="./bookings.html">Bookings</a></li>
+                <li><a href="./customers.html">Customers</a></li>
+                <li><a href="./branches.html" class="active">Branches</a></li>
+                <li><a href="./rates.html">Rates</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Store Branches</h1>
+                <div class="header-actions">
+                    <button id="addBranchBtn" class="btn btn-primary">Add Branch</button>
+                    <button id="logoutBtn" class="btn btn-outline">Logout</button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Branches Grid -->
+                <div class="branches-grid" id="branchesGrid">
+                    <div class="loading">Loading branches...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Branch Modal -->
+    <div id="branchModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="branchModalTitle">Add Branch</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="branchForm" class="modal-body">
+                <div class="form-group">
+                    <label for="branchName">Branch Name *</label>
+                    <input type="text" id="branchName" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="branchAddress">Address *</label>
+                    <textarea id="branchAddress" name="address" rows="3" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="branchPhone">Phone *</label>
+                        <input type="tel" id="branchPhone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="branchEmail">Email</label>
+                        <input type="email" id="branchEmail" name="email">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="branchLatitude">Latitude *</label>
+                        <input type="number" id="branchLatitude" name="latitude" step="any" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="branchLongitude">Longitude *</label>
+                        <input type="number" id="branchLongitude" name="longitude" step="any" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="branchHours">Operating Hours</label>
+                    <input type="text" id="branchHours" name="hours" placeholder="e.g., 9:00 AM - 8:00 PM">
+                </div>
+
+                <div class="form-group">
+                    <label for="branchDescription">Description</label>
+                    <textarea id="branchDescription" name="description" rows="3"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelBranchBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Branch</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/auth.js"></script>
+    <script src="./js/branches.js"></script>
+</body>
+</html>

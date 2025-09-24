@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Store Visit - JEWEL Showroom</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .booking-page {
+      padding: 32px 0;
+    }
+    .booking-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .booking-header h1 {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+    .booking-header p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .booking-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .booking-form {
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e1e5e9;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .required {
+      color: #dc3545;
+    }
+    .booking-info {
+      background: var(--accent);
+      padding: 32px;
+      border-radius: 12px;
+    }
+    .info-section {
+      margin-bottom: 32px;
+    }
+    .info-section h3 {
+      color: var(--primary);
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 12px;
+      background: #fff;
+      border-radius: 8px;
+    }
+    .info-icon {
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .store-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #e1e5e9;
+    }
+    .store-name {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .store-address {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .store-phone {
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      border: 1px solid #c3e6cb;
+    }
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      border: 1px solid #f5c6cb;
+    }
+    .loading {
+      text-align: center;
+      padding: 48px;
+      color: var(--muted);
+    }
+    @media (max-width: 768px) {
+      .booking-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .booking-header h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div><strong>JEWEL</strong></div>
+      <nav>
+        <a href="./catalog.html">Catalog</a>
+        <a href="./guide.html">Guide</a>
+        <a href="./store-locator.html">Stores</a>
+        <a href="./wishlist.html">Wishlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container booking-page">
+    <div class="booking-header">
+      <h1>Book Your Store Visit</h1>
+      <p>Schedule a visit to our showroom to explore our jewelry collection in person and get expert advice from our specialists.</p>
+    </div>
+
+    <div class="booking-container">
+      <div class="booking-form">
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <div id="messageContainer"></div>
+          
+          <div class="form-group">
+            <label for="name">Full Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="preferredDateTime">Preferred Date & Time <span class="required">*</span></label>
+            <input type="datetime-local" id="preferredDateTime" name="preferredDateTime" required />
+          </div>
+
+          <div class="form-group">
+            <label for="store">Select Store <span class="required">*</span></label>
+            <select id="store" name="store" required>
+              <option value="">Choose a store location</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="product">Interested Product (Optional)</label>
+            <input type="text" id="product" name="product" placeholder="Product name or ID" />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Special Requirements or Questions</label>
+            <textarea id="message" name="message" placeholder="Any specific jewelry pieces you'd like to see, or questions you have..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-large" style="width: 100%;">
+            Book Visit
+          </button>
+        </form>
+      </div>
+
+      <div class="booking-info">
+        <div class="info-section">
+          <h3>Why Visit Our Showroom?</h3>
+          <div class="info-item">
+            <span class="info-icon">💎</span>
+            <div>
+              <strong>See Jewelry in Person</strong>
+              <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px;">Experience the true beauty and craftsmanship of our pieces</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">👨‍💼</span>
+            <div>
+              <strong>Expert Consultation</strong>
+              <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px;">Get personalized advice from our jewelry specialists</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📏</span>
+            <div>
+              <strong>Perfect Fit</strong>
+              <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px;">Try on pieces to ensure the perfect size and style</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">🎁</span>
+            <div>
+              <strong>Gift Wrapping</strong>
+              <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px;">Professional gift wrapping and presentation</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <h3>Our Store Locations</h3>
+          <div id="storesList">
+            <div class="loading">Loading stores...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <p class="muted">© JEWEL Showroom</p>
+  </footer>
+
+  <script type="module" src="./js/booking.js"></script>
+  <script src="./js/notifications.js"></script>
+</body>
+</html>

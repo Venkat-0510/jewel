@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jewelry Buying Guide - JEWEL Showroom</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .guide-page {
+      padding: 32px 0;
+    }
+    .guide-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .guide-header h1 {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+    .guide-header p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .guide-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .guide-section {
+      background: #fff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin-bottom: 32px;
+    }
+    .guide-section h2 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 24px;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 8px;
+    }
+    .guide-section h3 {
+      color: var(--text);
+      margin: 24px 0 12px;
+      font-size: 20px;
+    }
+    .guide-section p {
+      line-height: 1.6;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .guide-section ul {
+      margin: 16px 0;
+      padding-left: 24px;
+    }
+    .guide-section li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    .tip-box {
+      background: var(--accent);
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid var(--primary);
+    }
+    .tip-box h4 {
+      color: var(--primary);
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 24px 0;
+    }
+    .guide-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .guide-card h4 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .guide-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .metal-comparison {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .metal-card {
+      background: #fff;
+      border: 1px solid #e1e5e9;
+      padding: 16px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .metal-card h4 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .metal-card .price {
+      font-weight: 600;
+      color: #0a7a3d;
+      margin-bottom: 8px;
+    }
+    .metal-card .description {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .care-instructions {
+      background: #e8f4f8;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .care-instructions h4 {
+      color: #0066cc;
+      margin: 0 0 12px;
+    }
+    .care-instructions ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .size-guide {
+      background: #fff3cd;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border: 1px solid #ffeaa7;
+    }
+    .size-guide h4 {
+      color: #856404;
+      margin: 0 0 12px;
+    }
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+    .size-table th,
+    .size-table td {
+      border: 1px solid #ddd;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .size-table th {
+      background: var(--accent);
+      font-weight: 600;
+    }
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary), #d4a574);
+      color: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 48px;
+    }
+    .cta-section h2 {
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 24px;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-white:hover {
+      background: var(--accent);
+      transform: translateY(-2px);
+    }
+    @media (max-width: 768px) {
+      .guide-section {
+        padding: 20px;
+      }
+      .guide-header h1 {
+        font-size: 28px;
+      }
+      .metal-comparison {
+        grid-template-columns: 1fr;
+      }
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div><strong>JEWEL</strong></div>
+      <nav>
+        <a href="./catalog.html">Catalog</a>
+        <a href="./guide.html" class="active">Guide</a>
+        <a href="./store-locator.html">Stores</a>
+        <a href="./wishlist.html">Wishlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container guide-page">
+    <div class="guide-header">
+      <h1>Jewelry Buying Guide</h1>
+      <p>Everything you need to know to make the perfect jewelry purchase</p>
+    </div>
+
+    <div class="guide-content">
+      <section class="guide-section">
+        <h2>Understanding Jewelry Basics</h2>
+        
+        <h3>Types of Jewelry</h3>
+        <p>Jewelry comes in various forms, each with its own characteristics and care requirements:</p>
+        
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h4>Rings</h4>
+            <p>Perfect for engagements, weddings, and daily wear. Consider finger size and metal durability.</p>
+          </div>
+          <div class="guide-card">
+            <h4>Necklaces</h4>
+            <p>Statement pieces that complement necklines. Choose length based on your style and occasion.</p>
+          </div>
+          <div class="guide-card">
+            <h4>Earrings</h4>
+            <p>Frame your face beautifully. Consider your face shape and lifestyle when choosing style.</p>
+          </div>
+          <div class="guide-card">
+            <h4>Bangles & Bracelets</h4>
+            <p>Add elegance to your wrists. Ensure proper fit for comfort and style.</p>
+          </div>
+        </div>
+
+        <h3>Metal Types</h3>
+        <p>Understanding different metals helps you choose the right piece for your needs and budget:</p>
+        
+        <div class="metal-comparison">
+          <div class="metal-card">
+            <h4>Gold</h4>
+            <div class="price">₹5,500-6,500/g</div>
+            <div class="description">Classic, durable, hypoallergenic. Available in 18K, 22K, 24K purity.</div>
+          </div>
+          <div class="metal-card">
+            <h4>Silver</h4>
+            <div class="price">₹80-120/g</div>
+            <div class="description">Affordable, versatile, requires regular polishing. Usually 92.5% pure.</div>
+          </div>
+          <div class="metal-card">
+            <h4>Platinum</h4>
+            <div class="price">₹3,200-3,800/g</div>
+            <div class="description">Rare, durable, hypoallergenic. Perfect for heirloom pieces.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Choosing the Right Piece</h2>
+        
+        <h3>Consider Your Lifestyle</h3>
+        <ul>
+          <li><strong>Daily Wear:</strong> Choose durable metals and secure settings</li>
+          <li><strong>Special Occasions:</strong> Opt for statement pieces with precious stones</li>
+          <li><strong>Work Environment:</strong> Consider professional appropriateness</li>
+          <li><strong>Active Lifestyle:</strong> Look for secure, low-maintenance designs</li>
+        </ul>
+
+        <h3>Face Shape & Jewelry</h3>
+        <div class="tip-box">
+          <h4>Pro Tip</h4>
+          <p><strong>Round Face:</strong> Choose elongated earrings and V-shaped necklaces to create length.<br>
+          <strong>Oval Face:</strong> Most jewelry styles work well. You can experiment with different shapes.<br>
+          <strong>Square Face:</strong> Opt for rounded or curved designs to soften angular features.<br>
+          <strong>Heart Face:</strong> Choose earrings that are wider at the bottom to balance your face shape.</p>
+        </div>
+
+        <h3>Ring Sizing Guide</h3>
+        <div class="size-guide">
+          <h4>How to Measure Your Ring Size</h4>
+          <p>Use a piece of string or paper to measure around your finger, then compare with our size chart:</p>
+          
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>US Size</th>
+                <th>UK Size</th>
+                <th>Circumference (mm)</th>
+                <th>Diameter (mm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>5</td><td>H</td><td>49.3</td><td>15.7</td></tr>
+              <tr><td>6</td><td>J</td><td>51.9</td><td>16.5</td></tr>
+              <tr><td>7</td><td>L</td><td>54.4</td><td>17.3</td></tr>
+              <tr><td>8</td><td>N</td><td>57.0</td><td>18.1</td></tr>
+              <tr><td>9</td><td>P</td><td>59.5</td><td>19.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Gemstones & Precious Stones</h2>
+        
+        <h3>Popular Gemstones</h3>
+        <ul>
+          <li><strong>Diamond:</strong> The hardest gemstone, perfect for engagement rings and special occasions</li>
+          <li><strong>Emerald:</strong> Rich green color, represents growth and renewal</li>
+          <li><strong>Ruby:</strong> Deep red color, symbolizes passion and energy</li>
+          <li><strong>Sapphire:</strong> Available in many colors, most popular in blue</li>
+        </ul>
+
+        <h3>Stone Quality Factors</h3>
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h4>Cut</h4>
+            <p>Determines how well the stone reflects light and sparkles</p>
+          </div>
+          <div class="guide-card">
+            <h4>Color</h4>
+            <p>For diamonds, less color is better. For colored stones, vibrant color is preferred</p>
+          </div>
+          <div class="guide-card">
+            <h4>Clarity</h4>
+            <p>Refers to the presence of inclusions or blemishes in the stone</p>
+          </div>
+          <div class="guide-card">
+            <h4>Carat</h4>
+            <p>The weight of the stone, affecting both size and value</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h2>Caring for Your Jewelry</h2>
+        
+        <div class="care-instructions">
+          <h4>Daily Care Tips</h4>
+          <ul>
+            <li>Remove jewelry before swimming, showering, or exercising</li>
+            <li>Store pieces separately to prevent scratching</li>
+            <li>Clean regularly with appropriate jewelry cleaner</li>
+            <li>Have pieces professionally cleaned and inspected annually</li>
+            <li>Keep away from harsh chemicals and extreme temperatures</li>
+          </ul>
+        </div>
+
+        <h3>Storage Solutions</h3>
+        <ul>
+          <li><strong>Jewelry Box:</strong> Use compartments to separate different pieces</li>
+          <li><strong>Anti-tarnish Strips:</strong> Help prevent silver from tarnishing</li>
+          <li><strong>Soft Pouches:</strong> Protect delicate pieces from scratches</li>
+          <li><strong>Hanging Organizers:</strong> Keep necklaces untangled</li>
+        </ul>
+      </section>
+
+      <section class="guide-section">
+        <h2>Budget Planning</h2>
+        
+        <h3>Setting Your Budget</h3>
+        <ul>
+          <li>Consider the occasion and how often you'll wear the piece</li>
+          <li>Factor in maintenance costs (cleaning, repairs)</li>
+          <li>Think about resale value for investment pieces</li>
+          <li>Don't forget about insurance costs for valuable items</li>
+        </ul>
+
+        <div class="tip-box">
+          <h4>Budget-Friendly Tips</h4>
+          <p>• Start with classic, versatile pieces that work with multiple outfits<br>
+          • Consider lab-grown diamonds for better value<br>
+          • Look for sales during festival seasons<br>
+          • Consider vintage or estate jewelry for unique pieces at lower prices</p>
+        </div>
+      </section>
+
+      <div class="cta-section">
+        <h2>Ready to Find Your Perfect Piece?</h2>
+        <p>Now that you're equipped with the knowledge, explore our collection and find the jewelry that speaks to you.</p>
+        <div class="cta-buttons">
+          <a href="./catalog.html" class="btn-white">Browse Our Collection</a>
+          <a href="./booking.html" class="btn-white">Book a Store Visit</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <p class="muted">© JEWEL Showroom</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: jewelry_mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: jewelry_showroom
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - jewelry_network
+
+  customer_backend:
+    build: ./customer/backend
+    container_name: jewelry_customer_backend
+    restart: unless-stopped
+    ports:
+      - "4001:4001"
+    environment:
+      - NODE_ENV=development
+      - PORT=4001
+      - MONGODB_URI=mongodb://admin:password123@mongodb:27017/jewelry_showroom?authSource=admin
+      - JWT_SECRET=your_jwt_secret_key_here
+      - ALLOW_SEED=true
+    depends_on:
+      - mongodb
+    networks:
+      - jewelry_network
+
+  admin_backend:
+    build: ./admin/backend
+    container_name: jewelry_admin_backend
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - MONGODB_URI=mongodb://admin:password123@mongodb:27017/jewelry_showroom?authSource=admin
+      - JWT_SECRET=your_jwt_secret_key_here
+      - ALLOW_SEED=true
+    depends_on:
+      - mongodb
+    networks:
+      - jewelry_network
+
+  nginx:
+    image: nginx:alpine
+    container_name: jewelry_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./customer/frontend:/usr/share/nginx/html:ro
+      - ./admin/frontend:/usr/share/nginx/html/admin:ro
+    depends_on:
+      - customer_backend
+      - admin_backend
+    networks:
+      - jewelry_network
+
+volumes:
+  mongodb_data:
+
+networks:
+  jewelry_network:
+    driver: bridge
+

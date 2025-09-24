@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jewelry Catalog - JEWEL Showroom</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <style>
+    .catalog-header {
+      background: var(--accent);
+      padding: 24px;
+      border-radius: 8px;
+      margin-bottom: 32px;
+    }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .filters input, .filters select {
+      width: 100%;
+    }
+    .price-range {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .price-range input {
+      flex: 1;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sort-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    .product-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #f8f8f8;
+    }
+    .product-info {
+      padding: 16px;
+    }
+    .product-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .product-category {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .product-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0a7a3d;
+      margin-bottom: 8px;
+    }
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .product-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 32px;
+    }
+    .pagination button {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      background: #fff;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .pagination button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .pagination button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .loading {
+      text-align: center;
+      padding: 48px;
+      color: var(--muted);
+    }
+    .no-products {
+      text-align: center;
+      padding: 48px;
+      color: var(--muted);
+    }
+    .wishlist-btn {
+      background: transparent;
+      border: 1px solid #ddd;
+      color: var(--muted);
+      padding: 6px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .wishlist-btn.active {
+      background: #ff6b6b;
+      color: #fff;
+      border-color: #ff6b6b;
+    }
+    @media (max-width: 768px) {
+      .filters {
+        grid-template-columns: 1fr;
+      }
+      .results-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div><strong>JEWEL</strong></div>
+      <nav>
+        <a href="./catalog.html" class="active">Catalog</a>
+        <a href="./guide.html">Guide</a>
+        <a href="./store-locator.html">Stores</a>
+        <a href="./wishlist.html">Wishlist</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="catalog-header">
+      <h1>Jewelry Catalog</h1>
+      <p class="muted">Discover our exquisite collection of handcrafted jewelry</p>
+      
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search jewelry..." />
+        <select id="categoryFilter" title="Filter by category">
+          <option value="">All Categories</option>
+          <option value="Rings">Rings</option>
+          <option value="Necklaces">Necklaces</option>
+          <option value="Earrings">Earrings</option>
+          <option value="Bangles">Bangles</option>
+          <option value="Bracelets">Bracelets</option>
+          <option value="Sets">Sets</option>
+        </select>
+        <select id="metalFilter" title="Filter by metal type">
+          <option value="">All Metals</option>
+          <option value="Gold">Gold</option>
+          <option value="Silver">Silver</option>
+          <option value="Platinum">Platinum</option>
+        </select>
+        <select id="stoneFilter" title="Filter by stone type">
+          <option value="">All Stones</option>
+          <option value="None">No Stones</option>
+          <option value="Diamond">Diamond</option>
+          <option value="Emerald">Emerald</option>
+          <option value="Ruby">Ruby</option>
+          <option value="Sapphire">Sapphire</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="collectionFilter" title="Filter by collection">
+          <option value="">All Collections</option>
+          <option value="Wedding">Wedding</option>
+          <option value="Daily Wear">Daily Wear</option>
+          <option value="Diamond Specials">Diamond Specials</option>
+          <option value="Festive Offers">Festive Offers</option>
+        </select>
+        <div class="price-range">
+          <input type="number" id="minPrice" placeholder="Min Price" />
+          <span>-</span>
+          <input type="number" id="maxPrice" placeholder="Max Price" />
+        </div>
+        <button class="btn" onclick="applyFilters()">Apply Filters</button>
+        <button class="btn btn-outline" onclick="clearFilters()">Clear</button>
+      </div>
+    </div>
+
+    <div class="results-header">
+      <div id="resultsCount">Loading products...</div>
+      <div class="sort-controls">
+        <label for="sortSelect">Sort by:</label>
+        <select id="sortSelect" onchange="applyFilters()">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name A-Z</option>
+          <option value="popularity">Most Popular</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="productsContainer">
+      <div class="loading">Loading products...</div>
+    </div>
+
+    <div id="paginationContainer" class="pagination"></div>
+  </main>
+
+  <footer class="container footer">
+    <p class="muted">© JEWEL Showroom</p>
+  </footer>
+
+  <script type="module" src="./js/catalog.js"></script>
+</body>
+</html>

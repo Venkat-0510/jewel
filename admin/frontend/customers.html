@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers - JEWEL Admin</title>
+    <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>JEWEL Admin</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="./dashboard.html">Dashboard</a></li>
+                <li><a href="./products.html">Products</a></li>
+                <li><a href="./bookings.html">Bookings</a></li>
+                <li><a href="./customers.html" class="active">Customers</a></li>
+                <li><a href="./branches.html">Branches</a></li>
+                <li><a href="./rates.html">Rates</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Customers</h1>
+                <div class="header-actions">
+                    <button id="logoutBtn" class="btn btn-outline">Logout</button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Filters -->
+                <div class="filters-section">
+                    <div class="filters-row">
+                        <input type="text" id="searchInput" placeholder="Search customers..." class="search-input">
+                        <input type="tel" id="phoneSearch" placeholder="Search by phone..." class="search-input">
+                        <button id="applyFiltersBtn" class="btn btn-secondary">Search</button>
+                        <button id="clearFiltersBtn" class="btn btn-outline">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Customers Table -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Total Bookings</th>
+                                <th>Last Booking</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <tr>
+                                <td colspan="6" class="loading">Loading customers...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div id="pagination" class="pagination"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Customer Details</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="customerDetails">
+                    <div class="loading">Loading customer details...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/auth.js"></script>
+    <script src="./js/customers.js"></script>
+</body>
+</html>

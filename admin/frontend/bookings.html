@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings - JEWEL Admin</title>
+    <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>JEWEL Admin</h2>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="./dashboard.html">Dashboard</a></li>
+                <li><a href="./products.html">Products</a></li>
+                <li><a href="./bookings.html" class="active">Bookings</a></li>
+                <li><a href="./customers.html">Customers</a></li>
+                <li><a href="./branches.html">Branches</a></li>
+                <li><a href="./rates.html">Rates</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Bookings</h1>
+                <div class="header-actions">
+                    <button id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+                    <button id="logoutBtn" class="btn btn-outline">Logout</button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Filters -->
+                <div class="filters-section">
+                    <div class="filters-row">
+                        <input type="text" id="searchInput" placeholder="Search bookings..." class="search-input">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Visited">Completed (Visited)</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <input type="date" id="dateFromFilter" class="filter-input" placeholder="From Date">
+                        <input type="date" id="dateToFilter" class="filter-input" placeholder="To Date">
+                        <button id="applyFiltersBtn" class="btn btn-secondary">Apply</button>
+                        <button id="clearFiltersBtn" class="btn btn-outline">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Bookings Table -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Date & Time</th>
+                                <th>Store</th>
+                                <th>Product</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <tr>
+                                <td colspan="9" class="loading">Loading bookings...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination -->
+                <div id="pagination" class="pagination"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Booking Details Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Booking Details</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="bookingDetails">
+                    <div class="loading">Loading booking details...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Update Modal -->
+    <div id="statusModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Booking Status</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="statusForm" class="modal-body">
+                <div class="form-group">
+                    <label for="newStatus">New Status</label>
+                    <select id="newStatus" name="status" required>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed (Visited)</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="statusNotes">Notes (Optional)</label>
+                    <textarea id="statusNotes" name="notes" rows="3" placeholder="Add any notes about this status change..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelStatusBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/auth.js"></script>
+    <script src="./js/bookings.js"></script>
+</body>
+</html>
